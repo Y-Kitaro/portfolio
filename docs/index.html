@@ -1,13 +1,76 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Portfolio</title>
-    <script type="module" crossorigin src="/portfolio/assets/index-UsuMw714.js"></script>
-    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-BAnIEuv-.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+    <main>
+        <div class="main-container">
+            <h1>My Portfolio</h1>
+            <div class="profile-container">
+                <div>
+                    <img src="./assets/profile.jpg" width="120" height="120" alt="Y-Kitaro">
+                </div>
+                <div>
+                    <p class="profile-name">Y-Kitaro</p>
+                    <ul>
+                        <li>X : <a href="https://x.com/Yh_Kitaro">https://x.com/Yh_Kitaro</a></li>
+                        <li>github : <a href="https://github.com/Y-Kitaro">https://github.com/Y-Kitaro</a></li>
+                        <li>はてなブログ : <a href="https://y-kitaro.hatenablog.com/">https://y-kitaro.hatenablog.com/</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h2>コンテンツ</h2>
+        <div class="card-list-container">
+            <button class="card" type="button" aria-haspopup="dialog" data-detail="kaggle">
+                <img src="./assets/kaggle.png" width="740" height="556" alt="" class="card-thumbnail">
+                <span class="card-title">Kaggle</span>
+            </button>
+            <button class="card" type="button" aria-haspopup="dialog" data-detail="qr-code">
+                <img src="./assets/qr-code.png" width="800" height="630" alt="" class="card-thumbnail">
+                <span class="card-title">QRコード作成ツール</span>
+            </button>
+            <button class="card" type="button" aria-haspopup="dialog" data-detail="character-variation">
+                <img src="./assets/character-variation.jpg" width="2882" height="1897" alt="" class="card-thumbnail">
+                <span class="card-title">表情差分生成アプリ</span>
+            </button>
+        </div>
+    </main>
+
+    <dialog class="modal" aria-labelledby="detail-title">
+        <div class="modal-content">
+            <form method="dialog">
+                <button class="modal-close-button" aria-label="閉じる" autofocus>&times;</button>
+            </form>
+            <div id="detail-content"></div>
+        </div>
+    </dialog>
+
+    <template id="kaggle">
+        <h2 id="detail-title">Kaggle</h2>
+        <p>Kaggle Competition Result 🥈 : 1 🥉 : 1</p>
+        <ul>
+            <li>ICR - Identifying Age-Related Conditions : 317th / 6430</li>
+            <li>Predict Student Performance from Game Play : 123rd / 2051</li>
+        </ul>
+    </template>
+
+    <template id="qr-code">
+        <h2 id="detail-title">QRコード作成ツール</h2>
+        <p>QRコードを作成するためのツールを React + pywebview で作成しました。</p>
+        公開URL<a href="https://github.com/Y-Kitaro/qrappsrc">https://github.com/Y-Kitaro/qrappsrc</a>
+    </template>
+
+    <template id="character-variation">
+        <h2 id="detail-title">表情差分生成アプリ</h2>
+        <p>キャラクターの画像から、笑顔や怒り顔などの表情差分を生成するツールを作成しました。</p>
+        <p><a href="https://github.com/Y-Kitaro/CharacterVariationGenerator">Character Variation Generator（GitHub）</a></p>
+    </template>
+</body>
 </html>

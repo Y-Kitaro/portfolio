@@ -24,10 +24,17 @@ body {
 
 /* --- カード --- */
 .card {
+    display: flex;
+    flex-direction: column;
     border: 1px solid #ddd;
     border-radius: 8px;
     padding: 15px;
+    box-sizing: content-box;
     width: 400px;
+    min-width: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
     background-color: #fff;
     box-shadow: 0 2px 4px rgba(0,0,0,0.05);
     cursor: pointer;
@@ -45,33 +52,30 @@ body {
     background-color: #eee;
 }
 .card-title {
-    margin-top: 10px;
+    display: block;
+    margin: 14px 0 1em;
     font-size: 1.1em;
     font-weight: bold;
 }
 
 /* --- モーダル --- */
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+.modal {
+    box-sizing: border-box;
+    width: min(660px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(80vh + 60px);
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    color: inherit;
+    overflow-y: auto;
+}
+.modal::backdrop {
     background-color: rgba(0, 0, 0, 0.6);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
 }
 .modal-content {
-    background-color: #fff;
     padding: 30px;
-    border-radius: 8px;
-    max-width: 600px;
-    width: 90%;
-    max-height: 80vh;
-    overflow-y: auto;
-    position: relative;
+    overflow-wrap: anywhere;
 }
 .modal-close-button {
     position: absolute;
@@ -82,9 +86,6 @@ body {
     background: none;
     cursor: pointer;
 }
-
-/* --- メインコンテンツ用 --- */
-
 
 /* --- メインコンテンツ内のレイアウト調整 --- */
 .profile-container {
@@ -104,8 +105,13 @@ body {
     border: 3px solid #eee; /* お好みで枠線を追加 */
 }
 
+.profile-name {
+    text-align: center;
+}
+
 /* リンク一覧のスタイル */
 .profile-container ul {
+    overflow-wrap: anywhere;
     list-style-type: none; /* リストの黒点を消す */
     padding: 0;
     margin: 0;
